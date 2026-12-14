@@ -7,11 +7,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#3580BB">
     <script src="offline.js"></script>
-    <!-- خط كوفي  -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- مكتبة قراءة ملفات الإكسيل -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
         :root {
@@ -39,7 +37,6 @@
             direction: rtl;
         }
 
-        /* الأيقونة الشفافة المخفية في أعلى الركن الأيمن تماماً بدون هوامش */
         .hidden-upload-icon {
             position: fixed;
             top: 0;
@@ -64,7 +61,7 @@
             padding: 20px;
             text-align: center;
             margin-bottom: 25px;
-            position: relative; /* لتموضع أيقونة المفضلة بداخله */
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -78,7 +75,6 @@
             font-family: var(--kufi-font);
         }
 
-        /* أيقونة المفضلة في العنوان الرئيسي أعلى اليمين */
         .header-favorites-icon {
             position: absolute;
             right: 20px;
@@ -96,7 +92,6 @@
             transform: scale(1.15);
         }
 
-        /* حاوية صفحات البحث الأربع */
         .search-wizard-container {
             display: block;
         }
@@ -148,7 +143,6 @@
                  0px  0px 10px rgba(126, 232, 250, 0.7);
         }
 
-        /* تنسيق الشبكة (3 أعمدة فقط) مع تكبير الخط وارتفاع يتناسب مع النص فقط */
         .direct-list-box {
             max-height: 850px;
             overflow-y: auto;
@@ -163,7 +157,6 @@
             align-content: start;
         }
 
-        /* عنوان القسم الجغرافي (يأخذ عرض الشبكة بالكامل) */
         .region-section-title {
             grid-column: span 3;
             font-size: 34px;
@@ -180,7 +173,6 @@
             box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
         }
 
-        /* تصميم كل بند كمربع (كرت) بخط أكبر وارتفاع يحتوي النص فقط مع حد جانبي أزرق */
         .checkbox-item {
             display: flex;
             align-items: center;
@@ -206,7 +198,6 @@
             user-select: none;
         }
 
-        /* تأثير اللهب الأحمر عند النقر (Animation) */
         @keyframes flamePulse {
             0% {
                 transform: scale(1);
@@ -228,7 +219,6 @@
             animation: flamePulse 0.8s ease-in-out;
         }
 
-        /* تكبير حد زر التالي / موافق إلى 8 بكسل مع تناوب اللون بين الأصفر والأبيض بحركة بطيئة بدون وهج */
         @keyframes yellowWhiteBorderPulse {
             0%, 100% {
                 background-color: #27ae60;
@@ -257,7 +247,6 @@
             animation: yellowWhiteBorderPulse 3.6s infinite ease-in-out !important;
         }
 
-        /* تخصيص لون خلفية مربعات القاهرة الكبرى */
         .checkbox-item.region-greater-cairo {
             background: #e8f8f5;
             border-right: 8px solid #6E6E6E;
@@ -266,7 +255,6 @@
             background: #d1f2eb;
         }
 
-        /* تخصيص لون خلفية مربعات الوجه البحري */
         .checkbox-item.region-delta {
             background: #DCFFE6;
             border-right: 8px solid #33BB38;
@@ -275,7 +263,6 @@
             background: #c8f3f8;
         }
 
-        /* تخصيص لون خلفية مربعات قناة السويس */
         .checkbox-item.region-canal {
             background: #CBF3FF;
             border-right: 8px solid #2980b9;
@@ -284,7 +271,6 @@
             background: #d4e6f1;
         }
 
-        /* تخصيص لون خلفية مربعات محافظات الحدود */
         .checkbox-item.region-borders {
             background: #f4ecf7;
             border-right: 8px solid #8e44ad;
@@ -293,7 +279,6 @@
             background: #e8daef;
         }
 
-        /* تخصيص لون خلفية مربعات الوجه القبلي */
         .checkbox-item.region-south {
             background: #fff9e6;
             border-right: 8px solid #d4ac0d;
@@ -302,7 +287,6 @@
             background: #fef5d1;
         }
 
-        /* إخفاء مربع الاختيار التقليدي */
         .checkbox-item input[type="checkbox"],
         .checkbox-item input[type="radio"] {
             position: absolute;
@@ -317,7 +301,6 @@
             box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2);
         }
 
-        /* حالة التحديد (المربع المختار بلون أخضر فاتح) */
         .checkbox-item:has(input:checked) {
             background: #53CC94 !important;
             color: #000000 !important;
@@ -326,7 +309,6 @@
             box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.25);
         }
 
-        /* تمييز مربع "الكُل" */
         .checkbox-item.default-all-item {
             background: #eef7ff;
             color: #0205D1 !important;
@@ -388,7 +370,6 @@
             background-color: #FFF7C0;
         }
 
-        /* حاوية صندوق ملخص خيارات البحث النشطة */
         .active-filters-summary-box {
             display: none;
             background-color: #3580BB;
@@ -423,7 +404,6 @@
             margin-bottom: 20px;
         }
 
-        /* زر بحث جديد أسفل صندوق الملخص مباشرة وملتصق به وبنفس العرض تماماً */
         .reopen-search-btn {
             display: none;
             background: linear-gradient(to right, #C5C6C9, #EAEBEC, #C5C6C9);
@@ -456,7 +436,6 @@
             border-left: none;
         }
 
-        /* زر حذف قائمة المفضلة بجوار زر بحث جديد */
         .clear-favorites-btn {
             display: none;
             background: #B50154;
@@ -482,7 +461,6 @@
             background: #c0392b;
         }
 
-        /* زر المفضلة (النجمة) في أعلى اليمين بجانب اسم مقدم الخدمة */
         .favorite-heart-btn {
             background: none;
             border: none;
@@ -507,7 +485,6 @@
             transform: scale(1.2);
         }
 
-        /* زر نسخ الكارت بنفس لون وخصائص أيقونة + */
         .copy-card-btn {
             background-color: transparent;
             color: #1e3a5f;
@@ -541,7 +518,6 @@
             transform: scale(0.95);
         }
 
-        /* زر الخريطة بنفس لون وخصائص أيقونة + */
         .google-maps-btn {
             display: inline-flex;
             align-items: center;
@@ -574,7 +550,6 @@
             transform: scale(0.95);
         }
 
-        /* ===== زر واتساب بجانب أرقام المحمول ===== */
         .whatsapp-btn {
             display: inline-flex;
             align-items: center;
@@ -603,7 +578,6 @@
             transform: scale(0.95);
         }
 
-        /* ===== أيقونة الاتصال (خلفية شفافة) بجانب كل رقم تليفون ===== */
         .call-btn {
             display: inline-flex;
             align-items: center;
@@ -690,7 +664,6 @@
             color: var(--green-color);
         }
 
-        /* تنسيق الرسائل المنبثقة المنتصفة بحجم خط 36 */
         .scroll-popup-message {
             display: none;
             position: fixed;
@@ -1008,7 +981,6 @@
             background-color: #c0392b;
         }
 
-        /* ===== نافذة تأكيد تحميل البيانات وعرض تقارير الرفع متعددة الأسطر ===== */
         .custom-modal-box-wide {
             max-width: 720px;
         }
@@ -1033,7 +1005,6 @@
             overflow-y: auto;
         }
 
-        /* ===== صندوق البحث النصي أعلى كل قائمة من القوائم الأربع ===== */
         .list-search-wrapper {
             position: relative;
             margin-bottom: 16px;
@@ -1094,7 +1065,6 @@
             transform: translateY(-50%) scale(0.92);
         }
 
-        /* رسالة عدم وجود نتائج مطابقة داخل القائمة */
         .list-no-match {
             grid-column: span 3;
             text-align: center;
@@ -1159,8 +1129,6 @@
                 break-inside: avoid;
                 margin-bottom: 15px;
             }
-            /* تصغير الكروت في ملف الـ PDF فقط (الطباعة) - لا يؤثر على الشاشة ولا باقي التطبيق.
-               الكروت: 0.7 = تصغير 30%  |  الرأس: 0.5 = تصغير 50%  (غيّر الأرقام للتحكم) */
             :root { --print-zoom: 0.5; --print-header-zoom: 0.5; }
             .results-container {
                 zoom: var(--print-zoom);
@@ -1168,10 +1136,6 @@
             }
         }
     
-        /* ===== التكيّف الذكي مع شاشات الكمبيوتر =====
-           الموبايل واللمس: لا تغيير إطلاقاً (الخط الضخم كما هو).
-           الكمبيوتر (شاشة عريضة + ماوس): تصغير تناسبي لكل شيء عبر zoom،
-           فتبقى النسب بين الخط والأزرار والمسافات ثابتة. */
         :root { --z: 1; --cw: 850px; --mw: 500px; --mw-wide: 720px; }
 
         @media screen and (min-width: 900px) and (hover: hover) and (pointer: fine) {
@@ -1190,7 +1154,6 @@
             :root { --z: 0.75; --cw: 1200px; --mw: 760px; --mw-wide: 1000px; }
         }
 
-        /* ===== زر الترس + التبويبات + بطاقات الأطباء + نافذة الإدارة ===== */
         .header-gear-icon { position:absolute; left:20px; background:none; border:none; font-size:60px; cursor:pointer; padding:0; line-height:1;
             transition:transform .2s ease; filter:drop-shadow(0px 4px 6px rgba(0,0,0,.3)); }
         .header-gear-icon:hover { transform:rotate(60deg) scale(1.1); }
@@ -1209,7 +1172,6 @@
             transition:transform .2s ease; filter:drop-shadow(0px 4px 6px rgba(0,0,0,.3)); }
         .header-icons .header-favorites-icon:hover, .header-icons .header-help-icon:hover { transform:scale(1.15); }
         .doc-name-box { padding:18px 30px !important; display:block; }
-        /* نافذة شرح الأيقونات */
         #helpModal { overflow-y:auto; }
         #helpModal .custom-modal-box { max-height:calc(90vh / var(--z)); overflow-y:auto; box-sizing:border-box; }
         .help-row { display:flex; align-items:center; gap:16px; text-align:right; padding:8px 4px; border-bottom:1px solid #e1e4e8; }
@@ -1251,7 +1213,6 @@
         .doc-head .doc-hosp { margin-inline-start:auto; font-size:34px; font-weight:700; color:#fff; background:#30AD8D; border:2px solid #000;
             border-radius:15px; padding:6px 24px; line-height:1.5; }
 
-        /* لون هادئ مميز لكل مستشفى بخط أسود */
         .doc-head .doc-hosp.hosp-color, .checkbox-item.hosp-color, .adm-hosp.hosp-color:nth-child(n) {
             background: var(--hc); color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
@@ -1282,7 +1243,6 @@
             border-radius:10px; margin-bottom:14px; text-align:right; outline:none; }
         .adm-input:focus { border-color:#3580BB; box-shadow:0 0 8px rgba(53,128,187,.5); }
         .adm-hint { font-size:22px; color:#777; text-align:right; margin:-8px 0 14px; line-height:1.5; }
-        /* نافذة الإدارة: ضعف الطول، والقائمة تتمرر داخلها */
         .adm-tall { display:flex; flex-direction:column; box-sizing:border-box; height:calc(95vh / var(--z)); max-height:calc(95vh / var(--z));
             overflow-y:auto; overflow-x:hidden; scrollbar-width:auto; scrollbar-color:#3580BB #d5e3ee; }
         .adm-tall > * { flex-shrink:0; }
@@ -1290,17 +1250,14 @@
         .adm-tall::-webkit-scrollbar-track { background:#d5e3ee; border-radius:0 13px 13px 0; }
         .adm-tall::-webkit-scrollbar-thumb { background:#3580BB; border:3px solid #d5e3ee; border-radius:13px; min-height:80px; }
         .adm-list { flex:0 0 auto; overflow:visible; margin-bottom:14px; }
-        /* نموذج المستشفى: يتسع لكل العناصر، ويتمرر الإطار نفسه فقط إن كانت الشاشة أقصر */
         #hospFormModal { overflow-y:auto; align-items:flex-start; }
         #hospFormModal .custom-modal-box { margin:auto; padding:22px 30px; }
-        /* اختيار اليوم والفترة: مربعات بقدر النص فقط في صف أو صفين */
         .doc-chips { display:flex !important; flex-wrap:wrap; gap:10px; max-height:none; padding:12px; }
         .doc-chips .checkbox-item { flex:0 0 auto; grid-column:auto; padding:6px 14px; font-size:36px; border-right:2px solid #000; }
         .doc-chips .checkbox-item:has(input:checked) { border-right:2.5px solid #000 !important; }
         .doc-chips .checkbox-item.doc-today, .doc-chips .checkbox-item.doc-today:has(input:checked) {
             border:6px solid #0519FF !important; }
         .doc-chips .checkbox-item.doc-today, .doc-chips .checkbox-item.doc-today:has(input:checked) { color:#0519FF !important; }
-        /* ثلاثة أعمدة: كلمة «اليوم» | مربعات الأيام | مربعات المواعيد */
         .doc-cols { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; align-items:start; }
         .doc-cols .form-group { min-width:0; }
         #docDayList.doc-chips { display:grid !important; grid-template-columns:auto minmax(0,1fr); gap:10px; }
@@ -1321,7 +1278,6 @@
     <div id="scrollPopupMessage" class="scroll-popup-message"></div>
 
     <div class="container">
-        <!-- صندوق العنوان الرئيسي مع أيقونة المفضلة (القلب) في أقصى اليمين -->
         <div class="main-title-box">
             <div class="header-icons">
                 <div class="hdr-item"><button type="button" class="header-gear-icon" onclick="admOpen()" title="إدارة البيانات">⚙️</button><button type="button" class="hdr-lbl" onclick="admOpen()">إدارة البيانات</button></div>
@@ -1400,7 +1356,6 @@
 
         </div>
 
-        <!-- صندوق ملخص عناصر البحث وزر بحث جديد تحته مباشرة وبنفس العرض -->
         <div id="activeFiltersSummaryBox" class="active-filters-summary-box">
             <div id="activeFiltersText" class="active-filters-text"></div>
         </div>
@@ -1430,7 +1385,7 @@
         </div>
 
         <div id="results" class="results-container"></div>
-        </div><!-- /providersView -->
+        </div>
 
         <div id="doctorsView" style="display:none;">
             <div class="search-step doc-name-box" id="docNameBox">
@@ -1617,9 +1572,8 @@
         let pendingUploadRows = null;
         let currentStep = 1;
         
-        let isShowingFavorites = false; // مؤشر لمعرفة ما إذا كانت الشاشة تعرض المفضلة حالياً
+        let isShowingFavorites = false;
         
-        // متغيرات للتحكم بظهور رسالتي التوقف عن التحريك لمرة واحدة
         let hasShownScrollPopup = false;
         let scrollTimeout = null;
         let toastPopupTimeout = null;
@@ -1641,9 +1595,6 @@
             }, durationMs);
         }
 
-        /**
-         * تفعيل أو إيقاف حركة الحد المتناوب على زر التالي / موافق في الخطوة الحالية
-         */
         function setStepActionButtonBlink(stepNumber, shouldBlink) {
             const stepEl = document.getElementById('step-' + stepNumber);
             if (!stepEl) return;
@@ -1663,23 +1614,16 @@
             }
         }
 
-        /**
-         * دالة معالجة وتقسيم وتصحيح أرقام التليفونات (محدثة لدعم الأجزاء المقطوعة 7 أو 8 أو 9 أرقام)
-         */
         function parseAndFormatPhones(rawPhone) {
             if (!rawPhone) return [];
 
-            // 1. تحويل الأرقام العربية إلى إنجليزية
             let str = String(rawPhone).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 
-            // 2. دمج أكواد المحمول المفصولة بـ (/) أو (-) مع باقي الرقم (يقبل 7 أو 8 أو 9 أرقام)
             str = str.replace(/\b(0?1[0125])\s*[\/\-]\s*(\d{7,9})\b/g, '$1$2');
 
-            // 3. دمج أكواد المحافظات والأرضي المفصولة بـ (/) أو (-) مع باقي الرقم
             str = str.replace(/\b(0?2)\s*[\/\-]\s*(\d{7,9})\b/g, '$1$2');
             str = str.replace(/\b(0?[345689]\d?)\s*[\/\-]\s*(\d{6,8})\b/g, '$1$2');
 
-            // 4. تقسيم النص إلى أرقام مستقلة بناءً على الفواصل
             let parts = str.split(/[\/\\،,;|\-\n\r]+|\s{2,}/);
 
             const govCodes = [
@@ -1741,7 +1685,6 @@
             }
         }
 
-        // إدارة المفضلة في localStorage
         function getFavorites() {
             try {
                 let favs = JSON.parse(localStorage.getItem('medical_network_favorites'));
@@ -1778,7 +1721,6 @@
                 showTimedToastMessage('تم الاضافة الي المفضلة', 4000);
             }
 
-            // إذا كان المستخدم داخل شاشة المفضلة حالياً، قم بتحديث العرض فوراً
             if (isShowingFavorites) {
                 showFavoritesList();
             }
@@ -1816,7 +1758,6 @@
             showCustomAlert('تم الحذف', 'تم حذف قائمة المفضلة بالكامل.');
         }
 
-        // دالة نسخ محتويات الكارت عند الضغط على زر النسخ
         function copyCardDetails(item) {
             const phonesList = parseAndFormatPhones(item.phone);
             const phonesStr = phonesList.length > 0 ? phonesList.join(' - ') : (item.phone || 'غير متوفر');
@@ -1837,14 +1778,10 @@
             return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
         }
 
-        // ============================================================
-        // زر واتساب لأرقام المحمول المصرية (010 / 011 / 012 / 015)
-        // ============================================================
         function isEgyptianMobile(num) {
             return /^01[0125]\d{8}$/.test(String(num || ''));
         }
 
-        // رابط واتساب مع رسالة معبأة مسبقاً (لا تُرسل تلقائياً، المستخدم يضغط إرسال بنفسه)
         function getWhatsAppUrl(num, item) {
             const intlNumber = '20' + String(num).slice(1);
             const providerName = (item && item.provider && item.provider !== 'غير متوفر') ? String(item.provider).trim() : 'الخدمة';
@@ -1899,7 +1836,6 @@
             }
         }
 
-        // دالة مساعدة لجلب التخصصات المتاحة بناءً على الاختيارات الحالية
         function getCurrentAvailableSpecialties() {
             const govVal = selectedGovernorate;
             if (!govVal) {
@@ -1988,16 +1924,13 @@
             hasShownScrollPopup = false;
             clearTimeout(scrollTimeout);
 
-            // مسح كافة عناصر البحث لتصبح كلها على "الكُل"
             selectedGovernorate = "";
             selectedCities = [];
             selectedServiceTypes = [];
             selectedSpecialty = "";
 
-            // مسح كلمات البحث النصي في القوائم الأربع
             resetAllListSearches();
 
-            // إعادة بناء قائمة المحافظات وتحديد "الكُل" والعودة لأعلى القائمة
             const govSet = getUniqueValues(mainData, 'governorate');
             updateSingleSelectList('governorateListContainer', 'governorate-radio', govSet, "", function(val, labelEl) {
                 triggerFlameAndSelect(labelEl, function() {
@@ -2007,7 +1940,6 @@
                 });
             }, true);
 
-            // إعادة بناء باقي القوائم وتحديث العناوين العلوية وتصفية النتائج الحالية
             onFilterChanged('governorate');
             updateHeaderSelections();
 
@@ -2038,7 +1970,6 @@
             countNumber.textContent = "(" + mainData.length + ")";
             countBox.style.display = 'block';
 
-            // إرجاع المستخدم إلى صفحة المحافظة (الخطوة 1)
             goToStep(1);
         }
 
@@ -2166,7 +2097,7 @@
             const password = document.getElementById('modalPasswordInput').value;
             document.getElementById('passwordModal').style.display = 'none';
 
-            window.__pw = password; // التحقق يتم في الخادم
+            window.__pw = password;
 
             const file = pendingFileInput.files[0];
             const inputRef = pendingFileInput;
@@ -2180,14 +2111,7 @@
             }
         });
 
-        // ============================================================
-        // مطابقة أعمدة ملف الإكسل بأسمائها (وليس بمواضعها) والتحقق منه قبل تحميل البيانات
-        // ============================================================
 
-        // الأعمدة التي يعتمد عليها البرنامج، بالترتيب القياسي الذي يكتب به الخادم داخل MainSheet.
-        // aliases = الأسماء المقبولة لنفس العمود في ملف الإكسل (تُقارن بعد توحيد الهمزات والمسافات والرموز).
-        // required = true: إذا لم يوجد العمود يُرفض الملف بالكامل ولا يتغير شيء.
-        // ملاحظة: يجب أن تبقى الـ label مطابقة تماماً للقائمة EXPECTED_HEADERS في ملف Code.gs
         const EXPECTED_COLUMNS = [
             { key: 'id',          label: 'id',              required: false, aliases: ['id', 'م', 'كود', 'الكود', 'مسلسل'] },
             { key: 'governorate', label: 'المحافظة',        required: true,  aliases: ['المحافظة', 'محافظة'] },
@@ -2197,32 +2121,27 @@
             { key: 'provider',    label: 'مقدم الخدمة',     required: true,  aliases: ['مقدم الخدمة', 'اسم مقدم الخدمة', 'اسم المقدم', 'اسم الجهة', 'الاسم'] },
             { key: 'address',     label: 'العنوان',         required: false, aliases: ['العنوان', 'عنوان'] },
             { key: 'phone',       label: 'التليفون',        required: true,  aliases: ['التليفون', 'التليفونات', 'تليفون', 'الهاتف', 'هاتف', 'رقم التليفون', 'رقم الهاتف', 'أرقام التليفونات', 'الموبايل', 'موبايل', 'المحمول', 'رقم الموبايل'],
-              // إذا لم يطابق أي اسم بديل تماماً، يُقبل أي عنوان يحتوي إحدى هذه الكلمات (مثل «تليفون / موبايل» أو «أرقام الهاتف»)
               containsAny: ['تليفون', 'تلفون', 'هاتف', 'موبايل', 'محمول', 'جوال'] }
         ];
 
-        // توحيد اسم العمود: يتجاهل التشكيل والهمزات والتاء المربوطة والمسافات وعلامات الترقيم (مثل / و -)
         function normalizeHeaderName(text) {
             return normalizeSearchText(text).replace(/[^\u0621-\u064Aa-z0-9]/g, '');
         }
 
-        // تنظيف قيمة نصية: يحول الأسطر الجديدة والمسافات المتكررة إلى مسافة واحدة ويحذف المسافات الزائدة
         function cleanTextValue(v) {
             if (v === undefined || v === null) return '';
             return String(v).replace(/\s+/g, ' ').trim();
         }
 
-        // تنظيف رقم التليفون: حذف المسافات الزائدة فقط (نحافظ على الأسطر الجديدة لأن parseAndFormatPhones تفصل بها بين الأرقام)
         function cleanPhoneValue(v) {
             if (v === undefined || v === null) return '';
             return String(v).trim();
         }
 
-        // مطابقة صف عناوين مع الأعمدة المتوقعة بالاسم
         function matchColumnsInHeaderRow(headerRow) {
-            const matched = {};          // key -> رقم العمود في الملف
-            const duplicates = [];       // الحقول التي يطابقها أكثر من عمود
-            const usedIdx = new Set();   // أرقام الأعمدة التي تمت مطابقتها
+            const matched = {};
+            const duplicates = [];
+            const usedIdx = new Set();
 
             EXPECTED_COLUMNS.forEach(col => {
                 const aliasSet = col.aliases.map(normalizeHeaderName);
@@ -2231,7 +2150,6 @@
                     const normalized = normalizeHeaderName(h);
                     if (normalized !== '' && aliasSet.includes(normalized)) hits.push(idx);
                 });
-                // مطابقة احتياطية بالاحتواء (للأعمدة التي لها containsAny فقط) إذا لم يوجد اسم مطابق تماماً
                 if (hits.length === 0 && col.containsAny) {
                     const keywords = col.containsAny.map(normalizeHeaderName);
                     headerRow.forEach((h, idx) => {
@@ -2249,38 +2167,30 @@
             return { matched: matched, duplicates: duplicates, usedIdx: usedIdx };
         }
 
-        // ============================================================
-        // توحيد أسماء المحافظات وتصحيح التبديل بين حقلي المحافظة والمدينة
-        // ============================================================
 
-        // المحافظات الرسمية (27) بالصيغة التي تُكتب بها في الشيت بعد التوحيد
         const OFFICIAL_GOVERNORATES = [
             'القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الشرقية', 'الدقهلية', 'المنوفية', 'الغربية', 'البحيرة',
             'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'شمال سيناء', 'جنوب سيناء', 'الفيوم', 'بني سويف',
             'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'الوادي الجديد', 'مطروح'
         ];
 
-        // صيغ بديلة معروفة لبعض المحافظات (تُضاف هنا أي صيغة جديدة تظهر في ملفاتك)
         const GOVERNORATE_EXTRA_ALIASES = {
             'مرسى مطروح': 'مطروح',
             'سيناء الشمالية': 'شمال سيناء',
             'سيناء الجنوبية': 'جنوب سيناء'
         };
 
-        // حدود التصحيح الاستنتاجي من بيانات الملف نفسه
-        const MIN_CITY_SAMPLES = 5;        // أقل عدد مرات لظهور المدينة حتى يُعتمد عليها إحصائياً
-        const AUTO_FIX_MIN_SHARE = 0.9;    // نسبة المحافظة الغالبة المطلوبة للتصحيح التلقائي
-        const SUSPECT_MIN_SHARE = 0.85;    // نسبة المحافظة الغالبة المطلوبة للتنبيه فقط
-        const REPORT_SAMPLE_LIMIT = 10;    // أقصى عدد أمثلة تُعرض لكل بند في نافذة التأكيد
+        const MIN_CITY_SAMPLES = 5;
+        const AUTO_FIX_MIN_SHARE = 0.9;
+        const SUSPECT_MIN_SHARE = 0.85;
+        const REPORT_SAMPLE_LIMIT = 10;
 
-        // مفتاح مقارنة للمدن والمناطق: يتجاهل الهمزات والمسافات وعلامات الترقيم و«ال» التعريف في البداية
         function placeKey(text) {
             let k = normalizeHeaderName(text);
             if (k.indexOf('ال') === 0 && k.length > 3) k = k.slice(2);
             return k;
         }
 
-        // مفتاح مقارنة للمحافظات: مثل placeKey مع حذف كلمة «محافظة» إن وُجدت في البداية
         function governorateKey(text) {
             let k = normalizeHeaderName(text);
             if (k.indexOf('محافظه') === 0 && k.length > 6) k = k.slice(6);
@@ -2297,14 +2207,12 @@
             return map;
         })();
 
-        // إرجاع الاسم الرسمي للمحافظة إن كان النص يطابق إحداها (بأي صيغة كتابة معروفة)، وإلا نص فارغ
         function lookupOfficialGovernorate(text) {
             const key = governorateKey(text);
             if (key === '') return '';
             return Object.prototype.hasOwnProperty.call(GOVERNORATE_LOOKUP, key) ? GOVERNORATE_LOOKUP[key] : '';
         }
 
-        // إحصاء: لكل مدينة، ما المحافظة الأكثر ظهوراً معها في الملف؟
         function buildCityGovernorateStats(items) {
             const counts = {};
             items.forEach(it => {
@@ -2331,11 +2239,9 @@
             return dominant;
         }
 
-        // تطبيق تصحيحات المحافظات على الصفوف (pending = [{ out, rowNumber }]) وإرجاع تقرير بما تم
         function applyGovernorateCorrections(pending, govIdx, cityIdx) {
             const report = { spellingCount: 0, spellingChanges: {}, swaps: [], inferred: [], unresolved: [], suspects: [] };
 
-            // المرحلة 1: توحيد كتابة المحافظات الرسمية وجمع بيانات الإحصاء
             const statItems = [];
             pending.forEach(p => {
                 const canonical = lookupOfficialGovernorate(p.out[govIdx]);
@@ -2355,7 +2261,6 @@
 
             const dominant = buildCityGovernorateStats(statItems);
 
-            // المرحلة 2: التصحيح والتنبيه
             pending.forEach(p => {
                 const out = p.out;
                 const gov = out[govIdx];
@@ -2363,7 +2268,6 @@
                 const cityAsGovernorate = lookupOfficialGovernorate(city);
 
                 if (p.govWasOfficial) {
-                    // المحافظة سليمة الاسم: لا نغيّر شيئاً، لكن ننبّه إذا بدت مخالفة للمدينة
                     if (cityAsGovernorate !== '' && cityAsGovernorate !== gov) {
                         report.suspects.push({ row: p.rowNumber, kind: 'cityIsGovernorate', city: city, written: gov, expected: cityAsGovernorate });
                     } else if (city !== '') {
@@ -2375,8 +2279,6 @@
                     return;
                 }
 
-                // المحافظة المكتوبة ليست محافظة معروفة:
-                // (أ) المدينة هي اسم محافظة => تبديل آمن بين الحقلين
                 if (cityAsGovernorate !== '') {
                     report.swaps.push({ row: p.rowNumber, beforeGov: gov, beforeCity: city, afterGov: cityAsGovernorate, afterCity: gov });
                     out[govIdx] = cityAsGovernorate;
@@ -2384,7 +2286,6 @@
                     return;
                 }
 
-                // (ب) المدينة معروفة في الملف ومرتبطة غالباً بمحافظة واحدة => استنتاج المحافظة منها
                 if (city !== '') {
                     const dCity = dominant[placeKey(city)];
                     if (dCity && dCity.total >= MIN_CITY_SAMPLES && dCity.share >= AUTO_FIX_MIN_SHARE) {
@@ -2393,7 +2294,6 @@
                         return;
                     }
                 } else {
-                    // (ج) المدينة فارغة والقيمة المكتوبة كمحافظة هي في الحقيقة مدينة معروفة
                     const dGov = dominant[placeKey(gov)];
                     if (dGov && dGov.total >= MIN_CITY_SAMPLES && dGov.share >= AUTO_FIX_MIN_SHARE) {
                         report.inferred.push({ row: p.rowNumber, beforeGov: gov, beforeCity: city, afterGov: dGov.gov, afterCity: gov });
@@ -2403,15 +2303,12 @@
                     }
                 }
 
-                // لا يمكن تصحيحها بأمان: تُترك كما هي وتُعرض للمراجعة
                 report.unresolved.push({ row: p.rowNumber, gov: gov, city: city });
             });
 
             return report;
         }
 
-        // التحقق من ورقة واحدة وتنظيفها وإعادة ترتيب أعمدتها بالشكل القياسي
-        // rowOffset = رقم أول صف في الورقة (بدءاً من 0) لحساب أرقام الصفوف الحقيقية في الإكسل
         function validateAndCleanRows(rowsArray, rowOffset) {
             const result = { ok: false, errors: [] };
 
@@ -2420,7 +2317,6 @@
                 return result;
             }
 
-            // 1) البحث عن صف العناوين ضمن أول 15 صفاً (قد توجد أسطر عنوان أو شعار فوق الجدول)
             let best = null;
             const scanLimit = Math.min(rowsArray.length, 15);
             for (let r = 0; r < scanLimit; r++) {
@@ -2439,7 +2335,6 @@
                 return result;
             }
 
-            // 2) التأكد من وجود الأعمدة المطلوبة
             const missingRequired = EXPECTED_COLUMNS
                 .filter(c => c.required && best.match.matched[c.key] === undefined)
                 .map(c => c.label);
@@ -2451,7 +2346,6 @@
                 return result;
             }
 
-            // 3) التأكد أن كل حقل يطابقه عمود واحد فقط
             if (best.match.duplicates.length > 0) {
                 result.errors.push('يوجد أكثر من عمود يطابق: ' + best.match.duplicates.join('، ') + ' — اترك عموداً واحداً فقط لكل حقل.');
                 return result;
@@ -2461,7 +2355,6 @@
             const matched = best.match.matched;
             const usedIdx = best.match.usedIdx;
 
-            // 4) الأعمدة الإضافية غير المعروفة للبرنامج: تُحفظ في الشيت بعد الأعمدة القياسية ولا يستخدمها البرنامج
             const extraCols = [];
             const extraIdxSet = new Set();
             headerRow.forEach((h, idx) => {
@@ -2479,9 +2372,8 @@
             const providerIdx = idxOf('provider');
             const cityIdx = idxOf('city');
 
-            // 5) بناء الصفوف بالترتيب القياسي مع التنظيف
             const dataRows = rowsArray.slice(best.rowIdx + 1);
-            const pending = [];   // الصفوف الصالحة قبل تصحيح المحافظات: { out, rowNumber }
+            const pending = [];
             const unlabeledWithData = new Set();
             const incompleteSample = [];
             let blankCount = 0;
@@ -2508,14 +2400,12 @@
                     return (col.key === 'phone') ? cleanPhoneValue(rawValue) : cleanTextValue(rawValue);
                 });
 
-                // الصف الصالح يجب أن يحتوي على محافظة واسم مقدم خدمة على الأقل
                 if (out[govIdx] === '' || out[providerIdx] === '') {
                     incompleteCount++;
                     if (incompleteSample.length < 5) incompleteSample.push(excelRowNumber);
                     return;
                 }
 
-                // ترقيم تلقائي إذا لم يوجد عمود id أو كانت خليته فارغة
                 if (out[idIdx] === '') out[idIdx] = String(pending.length + 1);
 
                 extraCols.forEach(c => out.push(cleanTextValue(safeRow[c.idx])));
@@ -2523,7 +2413,6 @@
                 pending.push({ out: out, rowNumber: excelRowNumber });
             });
 
-            // 5-ب) توحيد كتابة المحافظات وتصحيح التبديل بين المحافظة والمدينة
             const corrections = applyGovernorateCorrections(pending, govIdx, cityIdx);
             const cleanRows = pending.map(p => p.out);
             const governorates = new Set();
@@ -2537,7 +2426,6 @@
                 return result;
             }
 
-            // 6) تقرير المطابقة (أي عمود في الملف طابق أي حقل)
             const mapping = EXPECTED_COLUMNS
                 .filter(c => matched[c.key] !== undefined)
                 .map(c => c.label + ' ← «' + cleanTextValue(headerRow[matched[c.key]]) + '»');
@@ -2562,7 +2450,6 @@
             return result;
         }
 
-        // فحص كل أوراق المصنف واختيار أول ورقة صالحة (وليس أول ورقة فقط)
         function analyzeWorkbook(workbook) {
             const failures = [];
 
@@ -2601,7 +2488,6 @@
             return body + '\n\nلم يتم تغيير أي بيانات في البرنامج.';
         }
 
-        // صياغة عدد الصفوف بالعربية الصحيحة (صف واحد / صفان / 3-10 صفوف / 11 صفاً فأكثر)
         function rowsLabel(n) {
             const num = Number(n);
             const formatted = num.toLocaleString('en-US');
@@ -2611,7 +2497,6 @@
             return formatted + ' صفاً';
         }
 
-        // نص ملخص التأكيد الذي يظهر للمستخدم قبل تحميل البيانات
         function buildUploadReport(result) {
             const fmt = function(n) { return Number(n).toLocaleString('en-US'); };
             const lines = [];
@@ -2641,7 +2526,6 @@
                 lines.push('عدد الأعمدة التي بلا عنوان وبها بيانات (تم تجاهلها): ' + fmt(result.unlabeledDataColumns));
             }
 
-            // تصحيحات المحافظات التي تمت تلقائياً
             const corr = result.corrections;
             const describeRow = function(c) { return 'صف ' + c.row + ': ' + (c.beforeGov || '—') + ' / ' + (c.beforeCity || '—') + ' ← ' + c.afterGov + ' / ' + (c.afterCity || '—'); };
             const addSamples = function(items, formatter) {
@@ -2744,7 +2628,6 @@
             sendValidatedRowsToServer(input, rows);
         }
 
-        // إرسال الصفوف بعد التحقق منها وإعادة ترتيب أعمدتها إلى الخادم
         function sendValidatedRowsToServer(input, rowsArray) {
             simulateProgress();
 
@@ -2783,7 +2666,6 @@
                         return;
                     }
 
-                    // عرض ملخص للمستخدم وانتظار تأكيده قبل تحميل البيانات
                     finishProgress(function() {
                         showUploadConfirm(input, analysis);
                     });
@@ -2820,7 +2702,6 @@
                 selectedServiceTypes = [];
                 selectedSpecialty = "";
 
-                // عند تغيير المحافظة تتغير قوائم الخطوات التالية، فنمسح كلمات البحث الخاصة بها
                 resetListSearch('cityCheckboxesList');
                 resetListSearch('serviceTypeCheckboxesList');
                 resetListSearch('specialtyListContainer');
@@ -2984,9 +2865,6 @@
             }, false);
         }
 
-        // ============================================================
-        // البحث النصي داخل القوائم الأربع (المحافظة - المدينة - نوع مقدم الخدمة - التخصص)
-        // ============================================================
         const listSearchTerms = {
             governorateListContainer: '',
             cityCheckboxesList: '',
@@ -2994,7 +2872,6 @@
             specialtyListContainer: ''
         };
 
-        // توحيد النص لأغراض البحث فقط: يتجاهل التشكيل والهمزات والتاء المربوطة والألف المقصورة والأرقام العربية
         function normalizeSearchText(text) {
             if (!text) return '';
             return String(text)
@@ -3010,7 +2887,6 @@
                 .toLowerCase();
         }
 
-        // تطبيق كلمة البحث الحالية على عناصر القائمة (تُستدعى بعد كل إعادة بناء للقائمة وعند الكتابة)
         function applyListSearch(containerId) {
             const container = document.getElementById(containerId);
             if (!container) return;
@@ -3029,7 +2905,6 @@
             let currentTitle = null;
             let titleHasVisible = false;
 
-            // إظهار عنوان القسم الجغرافي فقط إذا كان تحته عنصر ظاهر
             const finalizeTitle = function() {
                 if (currentTitle) {
                     currentTitle.style.display = (!term || titleHasVisible) ? '' : 'none';
@@ -3044,7 +2919,6 @@
                     return;
                 }
 
-                // عنصر "الكُل" يبقى ظاهراً دائماً
                 if (child.classList.contains('default-all-item')) {
                     child.style.display = '';
                     return;
@@ -3201,7 +3075,6 @@
                 });
             }
 
-            // إعادة تطبيق البحث النصي الحالي بعد بناء القائمة
             applyListSearch(containerId);
         }
 
@@ -3284,7 +3157,6 @@
                 container.appendChild(label);
             });
 
-            // إعادة تطبيق البحث النصي الحالي بعد بناء القائمة
             applyListSearch('cityCheckboxesList');
         }
 
@@ -3344,7 +3216,6 @@
                 container.appendChild(label);
             });
 
-            // إعادة تطبيق البحث النصي الحالي بعد بناء القائمة
             applyListSearch('serviceTypeCheckboxesList');
         }
 
@@ -3423,7 +3294,6 @@
                     `;
                 }
 
-                // التحقق مما إذا كان الكرت مضافاً للمفضلة
                 const isFav = isFavorite(item);
                 const heartClass = isFav ? 'favorite-heart-btn is-favorite' : 'favorite-heart-btn';
                 const heartSymbol = isFav ? '★' : '☆';
@@ -3513,10 +3383,6 @@
             setTimeout(() => { document.title = originalTitle; }, 1000);
         }
 
-        // ============================================================
-        // ===== قسم مواعيد أطباء المستشفيات (مستقل عن بيانات مقدمي الخدمة) =====
-        // ============================================================
-        // ==PURE-START==
         const DOC_DAYS = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
         const DOC_JS_DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
         const DOC_BY_APPT = 'بالحجز المسبق';
@@ -3535,7 +3401,6 @@
             return null;
         }
 
-        // يحوّل الوقت (نص عربي مثل 6.30م / 12ظ / 10ص، أو رقم/تاريخ من الإكسل) إلى {minutes,text,inferred,odd}
         function docParseTime(v) {
             if (v === null || v === undefined || v === '') return null;
             let h, m, ap = null, inferred = false;
@@ -3561,7 +3426,6 @@
                      text: h12 + ':' + String(m).padStart(2, '0') + ' ' + (h >= 12 ? 'م' : 'ص') };
         }
 
-        // توحيد أسماء التخصصات بين المستشفيات (الاسم الأصلي يُحفظ في عمود منفصل)
         function docNormSpec(raw) {
             const clean = String(raw || '').trim().replace(/^عيادة\s+/, '');
             const k = docKey(clean);
@@ -3591,8 +3455,6 @@
             return clean;
         }
 
-        // اسم المستشفى من اسم الملف: مستشفى_العاصمة_ديسمبر_2026.xlsx → مستشفى العاصمة
-        // قراءة صفوف ورقة واحدة (مصفوفة مصفوفات) → صفوف جاهزة + ملاحظات التحقق
         function docParseRows(aoa) {
             const res = { rows: [], skipped: 0, inferred: 0, odd: 0, dup: 0, error: null, specs: {} };
             let hi = -1, c = {};
@@ -3632,7 +3494,6 @@
             }
             return res;
         }
-        // ==PURE-END==
 
         let docData = [], docHospitals = [], docHospMap = {}, docLoaded = false;
         let docSelHospitals = [], docSelSpecs = [], docSelDays = [], docSelPeriods = [];
@@ -3643,7 +3504,6 @@
         }
         const HOSP_COLORS = ['#B1DEFF', '#B4EDE1', '#E4D7F5', '#F9D5DC', '#FFFDD8', '#D5EDC9', '#FBE3C2', '#EBDDD0',
                              '#DADFFA', '#F6D6EE', '#E6EBC4', '#FFD9CB', '#D9E3EA', '#F1E7D3'];
-        // اللون حسب ترتيب المستشفى في البيانات، فيبقى موحداً في كل أجزاء البرنامج
         function hospStyle(id) {
             const i = docHospitals.findIndex(h => h.id === id);
             return '--hc:' + HOSP_COLORS[Math.max(i, 0) % HOSP_COLORS.length];
@@ -3661,7 +3521,6 @@
             if (fav) fav.style.visibility = docs ? 'hidden' : 'visible';
             const favLbl = document.getElementById('hdrFavLbl'); if (favLbl) favLbl.style.visibility = docs ? 'hidden' : 'visible';
             window.scrollTo({ top: 0 });
-            // عند الضغط على أي زر تبدأ الصفحة ببحث جديد
             if (docs) {
                 if (!docLoaded) { loadDoctorsData(); return; }
                 docReopen();
@@ -3691,7 +3550,6 @@
                 .getDoctorsBundle();
         }
 
-        // ---------- شاشات البحث ----------
         function docBlink(n, on) {
             const st = document.getElementById('docStep-' + n); if (!st) return;
             const b = st.querySelector('.btn-next, .btn-confirm-search'); if (!b) return;
@@ -3705,7 +3563,6 @@
         function docUnique(rows, prop) {
             return Array.from(new Set(rows.map(r => r[prop]).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'ar'));
         }
-        // قائمة متعددة الاختيار: "الكُل" + مربعات يمكن اختيار أكثر من واحد منها
         function docMultiList(containerId, items, selected, labelFn, onChange) {
             const container = document.getElementById(containerId); if (!container) return;
             container.innerHTML = '';
@@ -3758,7 +3615,6 @@
             document.querySelectorAll('#docDayList label').forEach(function(l) {
                 const r = l.querySelector('input'); if (!r || r.value !== today) return;
                 l.classList.add('doc-today');
-                // كلمة «اليوم» في العمود الأول، في نفس صف اليوم الحالي
                 const word = document.createElement('span');
                 word.className = 'doc-today-word'; word.textContent = 'اليوم';
                 word.style.gridRow = Array.from(l.parentElement.children).indexOf(l) + 1;
@@ -3805,7 +3661,6 @@
             docRender(parts.length ? parts.join(' - ') : 'كل الأطباء');
         }
 
-        // ---------- بطاقة الطبيب ----------
         const DOC_ICON_CALL = '<svg style="width:64px;height:64px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
         const DOC_ICON_WA = '<svg style="width:64px;height:64px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><g transform="translate(6.6 6.1) scale(0.45)"><path stroke-width="4" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></g></svg>';
         const DOC_ICON_COPY = '<svg style="width:60px;height:60px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path></svg>';
@@ -3841,7 +3696,6 @@
             return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([h.name, h.address].filter(Boolean).join(' '));
         }
 
-        // هل الموعد يطابق اليوم والفترة المختارين؟ (الفترة: قبل 12 ظهراً = صباحاً)
         function docSlotMatch(s) {
             if (docSelDays.length && !docSelDays.includes(s.day)) return false;
             if (docSelPeriods.length) {
@@ -3922,7 +3776,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ---------- الإدارة (زر الترس) ----------
         function admOpen() {
             if (admPw) { admShow(); return; }
             document.getElementById('admPwInput').value = '';
@@ -3945,7 +3798,6 @@
         }
         const ADM_ICON_XLS = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="20" height="26" rx="2" fill="#fff" stroke="#1D6F42" stroke-width="1.6"/><path d="M19 8h8M19 12h8M19 16h8M19 20h8M19 24h8" stroke="#1D6F42" stroke-width="1.6"/><rect x="2" y="8" width="16" height="16" rx="2" fill="#1D6F42"/><path d="M6.2 12.5l7.6 7M13.8 12.5l-7.6 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
         const ADM_ICON_PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>';
-        // ---------- نافذة شرح الأيقونات ----------
         function helpOpen() {
             const sm = function(svg) { return svg.replace(/(?:64|60)px/g, '44px'); };
             const copySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"></rect><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"></path></svg>';
@@ -3980,7 +3832,6 @@
                     [plain('#000', '➕'), '<b>إضافة مستشفى جديدة:</b> لإضافة مستشفى جديدة إلى القائمة.']
                 ]}
             ];
-            // شرح طريقة الاستخدام (يظهر في بداية النافذة)
             const steps = function(items) { return '<ol class="help-steps">' + items.map(function(t) { return '<li>' + t + '</li>'; }).join('') + '</ol>'; };
             const sec = function(title) { return '<div class="adm-sec">' + title + '</div>'; };
             const sub = function(title) { return '<div class="help-sub">◄ ' + title + '</div>'; };
@@ -4035,7 +3886,6 @@
         }
         function helpClose() { docShow('helpModal', false); }
         function admShow(flashId) {
-            // إذا لم تُحمَّل بيانات المستشفيات بعد (لم تُفتح زر الأطباء)، تُحمَّل من الجدول أولاً ثم تُعرض القائمة
             if (!docLoaded) { loadDoctorsData(function() { admShow(flashId); }); return; }
             const box = document.getElementById('admHospList');
             const list = docHospitals.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
@@ -4056,7 +3906,6 @@
         function admClose() { docShow('adminModal', false); }
 
         function admUploadProviders() {
-            // بديل الأيقونة المخفية: كلمة السر دُخلت بالفعل، تُتجاوز لمدة 5 دقائق
             window.__adminAuthedUntil = Date.now() + 300000;
             admClose();
             document.getElementById('excelUploadInput').click();
@@ -4119,7 +3968,6 @@
                 .deleteHospital(hfEditId, admPw);
         }
 
-        // ---------- تحميل ملف إكسيل لمستشفى واحد ----------
         function docReadFile(file) {
             return new Promise((resolve, reject) => {
                 const fr = new FileReader();
