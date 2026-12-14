@@ -1,2 +1,2 @@
-{"name":"شبكة العلاج الطبى","short_name":"العلاج الطبى","lang":"ar","dir":"rtl","start_url":"./","display":"standalone","background_color":"#A9ABAD","theme_color":"#3580BB",
+{"name":"شبكة العلاج الطبى","short_name":"العلاج الطبى","lang":"ar","dir":"rtl","start_url":"./","display":"fullscreen","background_color":"#A9ABAD","theme_color":"#3580BB",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
